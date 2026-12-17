@@ -1,4 +1,3 @@
-
 taches = []
 
 while True:
@@ -6,6 +5,8 @@ while True:
     print("1. Ajouter une tâche")
     print("2. Afficher les tâches")
     print("3. Rechercher une tâche")
+    print("4. Modifier une tâche")
+    print("5. Supprimer une tâche")
     print("0. Quitter")
 
     choix = input("Votre choix : ")
@@ -43,13 +44,45 @@ while True:
         if not trouve:
             print("Aucune tâche correspondante trouvée.")
 
+    elif choix == "4":
+        if len(taches) == 0:
+            print("Aucune tâche à modifier.")
+        else:
+            for i, tache in enumerate(taches, start=1):
+                print(f"{i}. {tache}")
+            saisie = input("Numéro de la tâche à modifier : ").strip()
+            if not saisie.isdigit() or int(saisie) < 1 or int(saisie) > len(taches):
+                print("Erreur : numéro de tâche inexistant.")
+            else:
+                numero = int(saisie)
+                nouveau_titre = input("Nouveau titre : ").strip()
+                if nouveau_titre == "":
+                    print("Erreur : le titre ne peut pas être vide.")
+                else:
+                    taches[numero - 1] = nouveau_titre
+                    print("Tâche modifiée avec succès.")
+
+    elif choix == "5":
+        if len(taches) == 0:
+            print("Aucune tâche à supprimer.")
+        else:
+            for i, tache in enumerate(taches, start=1):
+                print(f"{i}. {tache}")
+            saisie = input("Numéro de la tâche à supprimer : ").strip()
+            if not saisie.isdigit() or int(saisie) < 1 or int(saisie) > len(taches):
+                print("Erreur : numéro de tâche inexistant.")
+            else:
+                numero = int(saisie)
+                confirmation = input(f"Supprimer « {taches[numero - 1]} » ? (o/n) : ").strip().lower()
+                if confirmation == "o":
+                    taches.pop(numero - 1)
+                    print("Tâche supprimée.")
+                else:
+                    print("Suppression annulée.")
+
     elif choix == "0":
         print("Au revoir !")
         break
 
     else:
         print("Erreur : choix invalide. Veuillez réessayer.")
-
-
-
-#Modification pour le dernier commit
